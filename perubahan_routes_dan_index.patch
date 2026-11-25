@@ -1,0 +1,42 @@
+--- a/routes/web.php	2026-11-25 12:22:56.065379444 +0000
++++ b/routes/web.php	2026-11-25 12:22:56.070344913 +0000
+@@ -39,6 +39,8 @@
+ use App\Http\Controllers\Staff\Kantor\DisposisiController;
+ use App\Http\Controllers\Staff\Kantor\KalenderController;
+ use App\Http\Controllers\Staff\Kantor\PengaduanController as StaffPengaduanController;
++use App\Http\Controllers\Staff\DesaMemoryController;
++use App\Http\Controllers\Staff\DocumentComparisonController;
+ use App\Http\Controllers\Staff\KnowledgeController;
+ use App\Http\Controllers\Staff\MediaController;
+ use App\Http\Controllers\Staff\MonitoringController;
+@@ -200,6 +202,9 @@
+     // --- Knowledge Desa ---
+     Route::prefix('knowledge')->name('knowledge.')->group(function () {
+         Route::get('/', [KnowledgeController::class, 'index'])->middleware('permission:document.view')->name('index');
++        // Rute statis harus berada SEBELUM '/{document}' agar tidak dianggap id dokumen.
++        Route::get('/bandingkan', [DocumentComparisonController::class, 'index'])->middleware('permission:document.view')->name('compare');
++        Route::get('/desa-memory', [DesaMemoryController::class, 'index'])->middleware('permission:document.view')->name('memory');
+         Route::get('/create', [KnowledgeController::class, 'create'])->middleware('permission:document.upload')->name('create');
+         Route::post('/', [KnowledgeController::class, 'store'])->middleware('permission:document.upload')->name('store');
+         Route::get('/{document}', [KnowledgeController::class, 'show'])->middleware('permission:document.view')->name('show');
+--- a/resources/views/staff/knowledge/index.blade.php	2026-11-25 12:22:56.265379451 +0000
++++ b/resources/views/staff/knowledge/index.blade.php	2026-11-25 12:22:56.269878796 +0000
+@@ -31,9 +31,17 @@
+                     @endforeach
+                 </select>
+             </form>
+-            <a href="{{ route('staff.knowledge.create') }}" class="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium px-4 py-2 rounded-lg transition">
++            <div class="flex flex-wrap items-center gap-2">
++                <a href="{{ route('staff.knowledge.compare') }}" class="inline-flex items-center gap-2 border border-gray-200 dark:border-gray-600 text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 text-sm font-medium px-4 py-2 rounded-lg transition">
++                    <i data-lucide="git-compare" class="w-4 h-4"></i> Bandingkan
++                </a>
++                <a href="{{ route('staff.knowledge.memory') }}" class="inline-flex items-center gap-2 border border-gray-200 dark:border-gray-600 text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 text-sm font-medium px-4 py-2 rounded-lg transition">
++                    <i data-lucide="history" class="w-4 h-4"></i> Desa Memory
++                </a>
++                <a href="{{ route('staff.knowledge.create') }}" class="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium px-4 py-2 rounded-lg transition">
+                 <i data-lucide="plus" class="w-4 h-4"></i> Tambah Dokumen
+             </a>
++            </div>
+         </div>
+ 
+         <div class="overflow-x-auto">

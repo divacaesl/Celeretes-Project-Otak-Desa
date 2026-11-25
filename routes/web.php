@@ -39,6 +39,8 @@ use App\Http\Controllers\Staff\Kantor\AntreanController;
 use App\Http\Controllers\Staff\Kantor\DisposisiController;
 use App\Http\Controllers\Staff\Kantor\KalenderController;
 use App\Http\Controllers\Staff\Kantor\PengaduanController as StaffPengaduanController;
+use App\Http\Controllers\Staff\DesaMemoryController;
+use App\Http\Controllers\Staff\DocumentComparisonController;
 use App\Http\Controllers\Staff\KnowledgeController;
 use App\Http\Controllers\Staff\MediaController;
 use App\Http\Controllers\Staff\MonitoringController;
@@ -200,6 +202,9 @@ Route::prefix('staff')->name('staff.')->middleware('staff.auth')->group(function
     // --- Knowledge Desa ---
     Route::prefix('knowledge')->name('knowledge.')->group(function () {
         Route::get('/', [KnowledgeController::class, 'index'])->middleware('permission:document.view')->name('index');
+        // Rute statis harus berada SEBELUM '/{document}' agar tidak dianggap id dokumen.
+        Route::get('/bandingkan', [DocumentComparisonController::class, 'index'])->middleware('permission:document.view')->name('compare');
+        Route::get('/desa-memory', [DesaMemoryController::class, 'index'])->middleware('permission:document.view')->name('memory');
         Route::get('/create', [KnowledgeController::class, 'create'])->middleware('permission:document.upload')->name('create');
         Route::post('/', [KnowledgeController::class, 'store'])->middleware('permission:document.upload')->name('store');
         Route::get('/{document}', [KnowledgeController::class, 'show'])->middleware('permission:document.view')->name('show');

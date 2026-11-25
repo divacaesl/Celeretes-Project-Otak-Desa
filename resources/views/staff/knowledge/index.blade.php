@@ -31,9 +31,17 @@
                     @endforeach
                 </select>
             </form>
-            <a href="{{ route('staff.knowledge.create') }}" class="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium px-4 py-2 rounded-lg transition">
+            <div class="flex flex-wrap items-center gap-2">
+                <a href="{{ route('staff.knowledge.compare') }}" class="inline-flex items-center gap-2 border border-gray-200 dark:border-gray-600 text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 text-sm font-medium px-4 py-2 rounded-lg transition">
+                    <i data-lucide="git-compare" class="w-4 h-4"></i> Bandingkan
+                </a>
+                <a href="{{ route('staff.knowledge.memory') }}" class="inline-flex items-center gap-2 border border-gray-200 dark:border-gray-600 text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 text-sm font-medium px-4 py-2 rounded-lg transition">
+                    <i data-lucide="history" class="w-4 h-4"></i> Desa Memory
+                </a>
+                <a href="{{ route('staff.knowledge.create') }}" class="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium px-4 py-2 rounded-lg transition">
                 <i data-lucide="plus" class="w-4 h-4"></i> Tambah Dokumen
             </a>
+            </div>
         </div>
 
         <div class="overflow-x-auto">
